@@ -1,12 +1,12 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// TIDEBREAK — make.fun best-survival-game-20261130-2200 (Node 22, standard library only).
+// A coastal survival game: the tide takes the camp twice a day, so the player builds high,
+// fishes the low tide and sails out on a fifth-stage raft on the seventh dawn. game/ holds the
+// plain static files a desktop browser loads offline (game/index.html and its ES modules, no
+// library and no network request), and this program hands them in: it copies game/ and
+// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary
+// the judge reads, with the vendored make.fun library. The four screenshots are staged renders
+// of the game itself: night siege, low-tide day with the dawn tally, the recipe book, and the
+// win screen with its full-run tally and bestiary strip.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -21,6 +21,22 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// TIDEBREAK pre-flight: the four staged shots this entry hands in, each a real render of the
+// game, must be present and inside the dossier's own caps before anything is copied, and
+// game/index.html must exist too — without it the page the grader opens is not there.
+const expectedShots = ['1-night.jpg', '2-day.jpg', '3-craft.jpg', '4-win.jpg'];
+const preflight: string[] = [];
+for (const name of expectedShots) {
+  const shotPath = join(here, 'screenshots', name);
+  if (!existsSync(shotPath)) preflight.push(`screenshots/${name} is missing`);
+  else if (lstatSync(shotPath).size > 262144) preflight.push(`screenshots/${name} is over 256 KiB`);
+}
+if (!existsSync(join(here, 'game', 'index.html'))) preflight.push('game/index.html is missing');
+if (preflight.length > 0) {
+  console.error(`main.ts: TIDEBREAK pre-flight failed:\n${preflight.map((line) => `  ${line}`).join('\n')}`);
+  process.exit(1);
+}
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
