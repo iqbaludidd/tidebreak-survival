@@ -52,7 +52,7 @@ export const RECIPE_COLUMNS = [
       { name: 'Spike Row', cost: { flint: 2, wood: 2 }, text: 'Answers the Salt Adder' },
       { name: 'Stilt Hut', cost: { wood: 8, fiber: 2 }, text: 'The tide cannot drown it' },
       { name: 'Lookout', cost: { wood: 6 }, text: 'See the flood coming' },
-      { name: 'Store Chest', cost: { wood: 4 }, text: '16 slots at camp' },
+      { name: 'Store Chest', cost: { wood: 4 }, text: 'A sturdy chest by the fire' },
       { name: 'Bell Post', cost: { wood: 2, stone: 1 }, text: 'Rings before dusk' },
     ],
   },

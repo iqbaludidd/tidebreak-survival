@@ -355,7 +355,7 @@ export function createRenderer(canvas) {
     ctx.fillStyle = 'rgba(4, 20, 26, 0.92)';
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
     text('40 RECIPES — EVERY RECIPE ANSWERS A DANGER', 640, 40, 20, AMBER, 'center', true);
-    text('16 slots in your pack · click a recipe to make it · missing ingredients are red', 640, 64, 12, MUTED, 'center');
+    text('8-slot hotbar · W/S pick a recipe, E crafts it · missing ingredients are red', 640, 64, 12, MUTED, 'center');
     const colW = 200; const gap = 8;
     let flat = 0;
     RECIPE_COLUMNS.forEach((col, ci) => {
